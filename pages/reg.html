@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="../styles/reg.css">
+    <link rel="stylesheet" href="../styles/reset.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__content">
+            <a href="/index.html" class="logo">Playdex</a>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <form class="reg-form" action="reg" method="post">
+                <h2>Регистрация</h2>
+                <div>
+                    <label for="name"></label>
+                        <input 
+                            placeholder="ФИО"
+                            type="text"
+                            id="name"
+                            name="name"
+                            autocomplete="name"
+                            required
+                            minlength="1"
+                            maxlength="30"
+                        >
+                </div>
+
+                <div>
+                    <label for="email"></label>
+                        <input 
+                            placeholder="email"
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                        >
+                </div>
+
+                <div>
+                    <label for="username"></label>
+                        <input 
+                            placeholder="Логин"
+                            type="text"
+                            id="username"
+                            name="username"
+                            autocomplete="username"
+                            required
+                            minlength="1"
+                            maxlength="40"
+                        >
+                </div>
+
+                <div>
+                    <label for="password"></label>
+                        <input 
+                            placeholder="Пароль"
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="new-password"
+                            required
+                            minlength="8"
+                        >
+                </div>
+
+                <div>
+                    <label for="password"></label>
+                        <input 
+                            placeholder="Повторите пароль"
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="new-password"
+                            required
+                            minlength="8"
+                        >
+                </div>
+
+                <div class="form-actions">
+                    <button class="reg-btn" type="submit">Зарегистрироваться</button>
+                    <a href="./log.html">Уже есть аккаунт?</a>
+                </div>
+            </form>
+            
+        </div>
+    </main>
+</body>
+</html>
