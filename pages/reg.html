@@ -15,9 +15,9 @@
     </header>
     <main>
         <div class="container">
-            <form class="reg-form" action="reg" method="post">
+            <form class="reg-form"novalidate>
                 <h2>Регистрация</h2>
-                <div>
+                <div class="field">
                     <label for="name"></label>
                         <input 
                             placeholder="ФИО"
@@ -28,10 +28,13 @@
                             required
                             minlength="1"
                             maxlength="30"
+                            aria-describedby="name-error"
+                            aria-invalid="false"
                         >
+                        <span class="error" id="name-error" aria-live="polite"></span>
                 </div>
 
-                <div>
+                <div class="field">
                     <label for="email"></label>
                         <input 
                             placeholder="email"
@@ -40,10 +43,13 @@
                             name="email"
                             autocomplete="email"
                             required
+                            aria-describedby="email-error"
+                            aria-invalid="false"
                         >
+                        <span class="error" id="email-error" aria-live="polite"></span>
                 </div>
 
-                <div>
+                <div class="field">
                     <label for="username"></label>
                         <input 
                             placeholder="Логин"
@@ -54,12 +60,16 @@
                             required
                             minlength="1"
                             maxlength="40"
+                            aria-describedby="username-error"
+                            aria-invalid="false"
                         >
+                        <span class="error" id="username-error" aria-live="polite"></span>
                 </div>
 
-                <div>
+                <div class="field">
                     <label for="password"></label>
-                        <input 
+                        <div class="password-wrap">
+                            <input 
                             placeholder="Пароль"
                             type="password"
                             id="password"
@@ -67,20 +77,31 @@
                             autocomplete="new-password"
                             required
                             minlength="8"
-                        >
+                            aria-describedby="password-error"
+                            aria-invalid="false"
+                            >
+                            <button type="button" class="toggle-password" aria-label="Показать пароль">👁</button>
+                        </div>
+                        <span class="error" id="password-error" aria-live="polite"></span>
+                        
                 </div>
 
-                <div>
-                    <label for="password"></label>
-                        <input 
+                <div class="field">
+                    <label for="password-confirm"></label>
+                        <div class="password-wrap">
+                            <input 
                             placeholder="Повторите пароль"
                             type="password"
-                            id="password"
-                            name="password"
+                            id="password-confirm"
+                            name="password-confirm"
                             autocomplete="new-password"
                             required
                             minlength="8"
-                        >
+                            aria-describedby="password-confirm-error"
+                            >
+                            <button type="button" class="toggle-password" aria-label="Показать пароль">👁</button>
+                        </div>
+                        <span class="error" id="password-confirm-error" aria-live="polite"></span>
                 </div>
 
                 <div class="form-actions">
@@ -91,5 +112,7 @@
             
         </div>
     </main>
+    <script src="../scripts/reg.js"></script>
+    <script src="../scripts/password-toggle.js"></script>
 </body>
 </html>

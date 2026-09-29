@@ -15,10 +15,10 @@
     </header>
     <main>
         <div class="container">
-            <form class="reg-form" action="reg" method="post">
+            <form class="reg-form" action="/log.html" method="post" novalidate>
                 <h2>Вход</h2>
 
-                <div>
+                <div class="field">
                     <label for="email"></label>
                         <input 
                             placeholder="email"
@@ -27,33 +27,29 @@
                             name="email"
                             autocomplete="email"
                             required
+                            aria-describedby="email-error"
+                            aria-invalid="false"
                         >
+                        <span class="error" id="email-error" aria-live="polite"></span>
                 </div>
 
-                <div>
+                <div class="field">
                     <label for="password"></label>
-                        <input 
+                        <div class="password-wrap">
+                            <input 
                             placeholder="Пароль"
                             type="password"
                             id="password"
                             name="password"
-                            autocomplete="new-password"
+                            autocomplete="current-password"
                             required
                             minlength="8"
-                        >
-                </div>
-
-                <div>
-                    <label for="password"></label>
-                        <input 
-                            placeholder="Повторите пароль"
-                            type="password"
-                            id="password"
-                            name="password"
-                            autocomplete="new-password"
-                            required
-                            minlength="8"
-                        >
+                            aria-describedby="password-error"
+                            aria-invalid="false"
+                            >
+                            <button type="button" class="toggle-password" aria-label="Показать пароль">👁</button>
+                        </div>
+                        <span class="error" id="password-error" aria-live="polite"></span>
                 </div>
 
                 <div class="form-actions">
@@ -64,5 +60,7 @@
             
         </div>
     </main>
+    <script src="../scripts/log.js"></script>
+    <script src="../scripts/password-toggle.js"></script>
 </body>
 </html>
