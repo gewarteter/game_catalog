@@ -8,12 +8,22 @@ body{
     margin: 0;
 }
 
+.container{
+    width: 100%;
+    padding: 30px 120px;
+    margin: 0 auto;
+}
+
 main{
     flex: 1; 
 }
 
 .header, .footer{
     background-color: #581E8F;
+}
+
+.nav__link-auth, .nav__link-catalog {
+  display: none;
 }
 
 .header__content{
@@ -25,19 +35,19 @@ main{
     font-size: 30px;
 }
 
-nav{
+.nav{
     display: flex;
     gap: 30px;
     font-size: 20px;
     align-items: center;
 }
 
-nav a{                
+.nav a{                
   border-bottom: 3px solid transparent;   
   transition: border-color 0.3s ease;
 }
 
-nav a:hover{
+.nav a:hover{
     border-color: #471577;
 }
 
@@ -67,20 +77,22 @@ nav a:hover{
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 240px);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 30px;
   align-items: stretch;
   justify-content: center;
 }
 
 .card {
-  max-width: 240px;
+  flex: 0 1 100px;
+  max-width: 200px;
   height: 100%;
   background-color: #471577;
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  hyphens: auto;
 }
 
 .card img {
@@ -100,4 +112,119 @@ nav a:hover{
 
 .describe p:last-child {
     margin-top: auto;
+}
+
+@media screen and (max-width: 768px){
+    .container {
+    padding: 20px 24px;
+  }
+
+  .header__content {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav {
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    margin-top: 60px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+
+  .to-games {
+    margin-top: 30px;
+    font-size: 18px;
+    padding: 10px 18px;
+  }
+
+  .about {
+    margin: 50px 0;
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .footer__content {
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  .footer__nav {
+    gap: 12px;
+  }
+
+  .footer__content img {
+    max-width: 100px;
+  }
+
+  .policy p {
+    font-size: 11px;
+  }
+}
+
+@media screen and (max-width: 650px) {
+    .describe{
+        font-size: 14px;
+    }
+
+    .cards {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 571px){
+    .header__content {
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+
+  .nav__link {
+    display: none;
+  }
+
+  .nav__link-auth,.nav__link-catalog {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;  
+    padding: 6px; 
+    color: inherit;
+  }
+}
+
+@media screen and (max-width: 431px){
+    .footer__content{
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
 }

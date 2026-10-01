@@ -4,6 +4,12 @@ body{
     font-family: 'Montserrat';
 }
 
+.container{
+    width: 100%;
+    padding: 30px 120px;
+    margin: 0 auto;
+}
+
 .header{
     background-color: #581E8F;
 }
@@ -135,4 +141,28 @@ body{
 .toggle-password:focus-visible {
     outline: 2px solid #7c0f9a;
     border-radius: 4px;
+}
+
+@media screen and (max-width:560px){
+    .reg-form{
+        gap: 5px;
+    }
+
+    .reg-form h2{
+        margin-bottom: 10px;
+    }
+
+    .form-actions{
+        margin-top: 20px;
+    }
+    
+    .header__content {
+        text-align: center;
+    }
+}
+
+@media screen and (max-width:520px){
+    .container{
+        padding: 20px 50px;
+    }
 }
