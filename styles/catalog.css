@@ -1,25 +1,25 @@
 body{
-    background-color: #221845;
-    color: #eaeaea;
-    font-family: 'Montserrat';
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+  background-color: #221845;
+  color: #eaeaea;
+  font-family: 'Montserrat';
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
 }
 
 .container{
-    width: 100%;
-    padding: 30px 120px;
-    margin: 0 auto;
+  width: 100%;
+  padding: 30px 120px;
+  margin: 0 auto;
 }
 
 main{
-    flex: 1; 
+  flex: 1; 
 }
 
 .header, .footer{
-    background-color: #581E8F;
+  background-color: #581E8F;
 }
 
 .nav__link-auth, .nav__link-catalog {
@@ -27,19 +27,19 @@ main{
 }
 
 .header__content{
-    display: flex;
-    justify-content:space-between;
+  display: flex;
+  justify-content:space-between;
 }
 
 .logo{
-    font-size: 30px;
+  font-size: 30px;
 }
 
 .nav{
-    display: flex;
-    gap: 30px;
-    font-size: 20px;
-    align-items: center;
+  display: flex;
+  gap: 30px;
+  font-size: 20px;
+  align-items: center;
 }
 
 .nav a{                
@@ -48,45 +48,43 @@ main{
 }
 
 .nav a:hover{
-    border-color: #471577;
+  border-color: #471577;
 }
 
 .footer__content{
-    display: flex;
-    justify-content: space-around;
+  display: flex;
+  justify-content: space-around;
 }
 
 .footer__nav{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
 }
 
 .footer__content img{
-    max-width: 100px;
+  max-width: 100px;
 }
 
 .policy{
-    text-align: center;
+  text-align: center;
 }
 
 .policy p{
-    font-size: 10px;
+  font-size: 10px;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   align-items: stretch;
-  justify-content: center;
+  /* justify-content: center; */
 }
 
 .card {
-  flex: 0 1 100px;
-  max-width: 200px;
-  height: 100%;
+  min-width: 0;
   background-color: #471577;
   border-radius: 12px;
   overflow: hidden;
@@ -97,134 +95,150 @@ main{
 
 .card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;  
   display: block;
 }
 
 .describe{
-    padding: 10px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
 }
 
 .describe p:last-child {
-    margin-top: auto;
+  margin-top: auto;
 }
 
-@media screen and (max-width: 768px){
+@media screen and (max-width: 1100px) {
     .container {
-    padding: 20px 24px;
-  }
-
-  .header__content {
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    text-align: center;
-  }
-
-  .logo {
-    font-size: 22px;
-  }
-
-  .nav {
-    gap: 50px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero {
-    margin-top: 60px;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-    line-height: 1.2;
-  }
-
-  .hero p {
-    font-size: 16px;
-    margin-top: 12px;
-  }
-
-  .to-games {
-    margin-top: 30px;
-    font-size: 18px;
-    padding: 10px 18px;
-  }
-
-  .about {
-    margin: 50px 0;
-    padding: 16px;
-    border-radius: 8px;
-  }
-
-  .footer__content {
-    gap: 16px;
-    font-size: 14px;
-  }
-
-  .footer__nav {
-    gap: 12px;
-  }
-
-  .footer__content img {
-    max-width: 100px;
-  }
-
-  .policy p {
-    font-size: 11px;
-  }
-}
-
-@media screen and (max-width: 650px) {
-    .describe{
-        font-size: 14px;
+        padding-left: 60px;
+        padding-right: 60px;
     }
 
     .cards {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 16px;
-  }
+        gap: 20px;
+    }
 }
 
-@media screen and (max-width: 571px){
+@media screen and (max-width: 1050px) {
+    .container {
+        padding: 24px 30px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 20px 24px;
+    }
+
     .header__content {
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-  }
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        text-align: center;
+    }
 
-  .logo {
-    font-size: 22px;
-  }
+    .logo {
+        font-size: 22px;
+    }
 
-  .nav {
-    gap: 8px;
-  }
+    .nav {
+        gap: 50px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-  .nav__link {
-    display: none;
-  }
+    .footer__content {
+        gap: 16px;
+        font-size: 14px;
+    }
 
-  .nav__link-auth,.nav__link-catalog {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;  
-    padding: 6px; 
-    color: inherit;
-  }
+    .footer__nav {
+        gap: 12px;
+    }
+
+    .footer__content img {
+        max-width: 100px;
+    }
+
+    .policy p {
+        font-size: 11px;
+    }
 }
 
-@media screen and (max-width: 431px){
-    .footer__content{
+@media screen and (max-width: 680px) {
+    .container {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .describe {
+        padding: 9px 10px;
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 571px) {
+    .header__content {
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav {
+        gap: 8px;
+    }
+
+    .nav__link {
+        display: none;
+    }
+
+    .nav__link-auth,
+    .nav__link-catalog {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        padding: 6px;
+        color: inherit;
+    }
+}
+
+@media screen and (max-width: 431px) {
+    .footer__content {
         flex-direction: column;
         align-items: center;
         text-align: center;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .container {
+        padding: 16px 10px;
+    }
+
+    .cards {
+        gap: 12px;
+    }
+
+    .describe {
+        padding: 8px;
+        font-size: 12px;
     }
 }
