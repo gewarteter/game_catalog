@@ -171,6 +171,121 @@ app.post("/api/games", async (req, res) => {
     }
 });
 
+app.put("/api/games/:id", async (req, res) => {
+    const { id } = req.params;
+    const { title, description, image, release_date, category_id } = req.body;
+
+    if (!/^\d+$/.test(id) || Number(id) < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID игры"
+        });
+    }
+
+    if (!title || !title.trim() || !description || !description.trim() || !category_id) {
+        return res.status(400).json({
+            message: "Заполните все обязательные поля"
+        });
+    }
+
+    if (title.trim().length > 150) {
+        return res.status(400).json({
+            message: "Название не должно превышать 150 символов"
+        });
+    }
+
+    if (!/^\d+$/.test(String(category_id)) || Number(category_id) < 1) {
+        return res.status(400).json({
+            message: "Некорректная категория"
+        });
+    }
+
+    if (release_date && !/^\d{4}-\d{2}-\d{2}$/.test(release_date)) {
+        return res.status(400).json({
+            message: "Некорректная дата"
+        });
+    }
+
+    try {
+        const result = await pool.query(`
+            UPDATE games
+            SET
+                title = $1,
+                description = $2,
+                image = $3,
+                release_date = $4,
+                category_id = $5
+            WHERE id = $6
+            RETURNING *
+        `, [
+            title.trim(),
+            description.trim(),
+            image || null,
+            release_date || null,
+            Number(category_id),
+            Number(id)
+        ]);
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Игра не найдена"
+            });
+        }
+
+        res.json({
+            message: "Игра успешно обновлена!",
+            game: result.rows[0]
+        });
+
+    } catch (error) {
+        if (error.code === "23503") {
+            return res.status(400).json({
+                message: "Выбранная категория не существует"
+            });
+        }
+
+        console.error("Ошибка редактирования игры:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось обновить игру"
+        });
+    }
+});
+
+app.delete("/api/games/:id", async (req, res) => {
+    const { id } = req.params;
+
+    if (!/^\d+$/.test(id) || Number(id) < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID игры"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            "DELETE FROM games WHERE id = $1 RETURNING *",
+            [Number(id)]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Игра не найдена"
+            });
+        }
+
+        res.json({
+            message: "Игра успешно удалена!",
+            game: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Ошибка удаления игры:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось удалить игру"
+        });
+    }
+});
+
 app.get("/api/categories", async (req, res) => {
     try {
         const result = await pool.query(

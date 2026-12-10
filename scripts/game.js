@@ -1,7 +1,4 @@
-
 const gameDetails = document.getElementById("game-details");
-
-// Получаем ID игры из адресной строки
 const params = new URLSearchParams(window.location.search);
 const gameId = params.get("id");
 
@@ -25,6 +22,7 @@ async function loadGame() {
 
         const game = await response.json();
 
+        
         gameDetails.innerHTML = `
             <div class="card">
                 <img src="../${game.image}" alt="${game.title}">
@@ -34,7 +32,54 @@ async function loadGame() {
                     <p>Категория: ${game.category}</p>
                 </div>
             </div>
+
+            <button id="edit-game-button" type="button">
+                Редактировать
+            </button>
+
+            <button id="delete-game-button" type="button">
+                Удалить игру
+            </button>
         `;
+
+        document.getElementById("edit-game-button").addEventListener("click", () => {
+            window.location.href = `edit-game.html?id=${game.id}`;
+        });
+
+        document.getElementById("delete-game-button").addEventListener("click", async () => {
+            const confirmed = confirm(`Вы действительно хотите удалить игру "${game.title}"?`);
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `http://localhost:3000/api/games/${game.id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message);
+                }
+
+                alert(result.message);
+
+                window.location.href = "catalog.html";
+
+            } catch (error) {
+                console.error("Ошибка:", error);
+                alert(error.message);
+            }
+        });
+
+        document.getElementById("edit-game-button").addEventListener("click", () => {
+            window.location.href = `edit-game.html?id=${game.id}`;
+        });
 
         document.title = `${game.title} — Playdex`;
 
