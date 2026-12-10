@@ -1,4 +1,3 @@
-
 const gamesList = document.getElementById("games-list");
 
 async function loadGames() {
@@ -23,9 +22,17 @@ async function loadGames() {
                 window.location.href = `game.html?id=${game.id}`;
             });
 
-            const image = document.createElement("img");
-            image.src = `../${game.image}`;
-            image.alt = game.title;
+            let image;
+
+            if (game.image) {
+                image = document.createElement("img");
+                image.src = `../${game.image}`;
+                image.alt = game.title;
+            } else {
+                image = document.createElement("div");
+                image.className = "catalog-image-placeholder";
+                image.textContent = "Изображение отсутствует";
+            }
 
             const describe = document.createElement("div");
             describe.className = "describe";

@@ -1,0 +1,275 @@
+body {
+    background-color: #221845;
+    color: #eaeaea;
+    font-family: 'Montserrat';
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    padding: 30px 120px;
+    margin: 0 auto;
+}
+
+main {
+    flex: 1;
+}
+
+.header {
+    background-color: #581E8F;
+}
+
+.header__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 20px;
+}
+
+.nav a {
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.nav a:hover {
+    border-color: #471577;
+}
+
+#game-details {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+#game-details .card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background-color: #581E8F;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#game-details .card img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+#game-details .describe {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-wrap: anywhere;
+}
+
+#game-details .describe h2 {
+    font-size: 28px;
+}
+
+#game-details .describe p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#game-details > button,
+form button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    color: #eaeaea;
+    background-color: #471577;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#game-details > button {
+    margin-top: 20px;
+    margin-right: 12px;
+}
+
+#game-details > button:hover,
+form button:hover {
+    background-color: #721EC2;
+}
+
+#delete-game-button {
+    background-color: #581E8F;
+}
+
+main > h1 {
+    max-width: 650px;
+    margin: 20px auto 24px;
+    font-size: 28px;
+}
+
+form {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px 40px;
+    background-color: #581E8F;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+form label {
+    font-size: 16px;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 2px solid #221845;
+    border-radius: 6px;
+    background-color: #eaeaea;
+    color: #221845;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #721EC2;
+    outline: 2px solid #721EC2;
+}
+
+form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+form select {
+    cursor: pointer;
+}
+
+form button {
+    align-self: flex-start;
+    margin-top: 8px;
+    background-color: #221845;
+}
+
+#form-message {
+    max-width: 650px;
+    margin: 16px auto;
+    font-size: 14px;
+}
+
+.game-image-placeholder {
+    width: 100%;
+    min-height: 320px;
+    background-color: #471577;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #aaa;
+    font-size: 18px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 1100px) {
+    .container {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 24px 30px;
+    }
+
+    #game-details .card {
+        grid-template-columns: 1fr;
+    }
+
+    #game-details .card img {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    #game-details .describe {
+        padding: 24px;
+    }
+
+    form {
+        padding: 30px;
+    }
+
+    .game-image-placeholder {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header__content {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav {
+        font-size: 16px;
+    }
+
+    #game-details .describe h2 {
+        font-size: 22px;
+    }
+
+    #game-details .describe {
+        padding: 18px;
+    }
+
+    form {
+        padding: 22px 18px;
+    }
+
+    main > h1 {
+        font-size: 23px;
+    }
+
+    #game-details > button {
+        margin-right: 5px;
+        padding: 10px 13px;
+        font-size: 14px;
+    }
+}

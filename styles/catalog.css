@@ -91,6 +91,7 @@ main{
   display: flex;
   flex-direction: column;
   hyphens: auto;
+  border: 1px solid #471577;
 }
 
 .card img {
@@ -110,6 +111,40 @@ main{
 
 .describe p:last-child {
   margin-top: auto;
+}
+
+.catalog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.add-game-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #eaeaea;
+  background-color: #581E8F;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.add-game-btn:hover {
+  background-color: #721EC2;
+}
+
+.catalog-image-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #221845;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #aaa;
+  font-size: 15px;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 @media screen and (max-width: 1100px) {

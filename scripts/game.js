@@ -21,15 +21,23 @@ async function loadGame() {
         }
 
         const game = await response.json();
-
+        const releaseDate = game.release_date
+            ? new Date(`${game.release_date.slice(0, 10)}T00:00:00`)
+                .toLocaleDateString("ru-RU")
+            : "Не указана";
+        const imageHTML = game.image
+            ? `<img src="../${game.image}" alt="${game.title}">`
+            : `<div class="game-image-placeholder">Изображение отсутствует</div>`;
         
         gameDetails.innerHTML = `
             <div class="card">
-                <img src="../${game.image}" alt="${game.title}">
+                ${imageHTML}
+
                 <div class="describe">
                     <h2>${game.title}</h2>
                     <p>${game.description}</p>
                     <p>Категория: ${game.category}</p>
+                    <p>Дата выхода: ${releaseDate}</p>
                 </div>
             </div>
 
@@ -75,10 +83,6 @@ async function loadGame() {
                 console.error("Ошибка:", error);
                 alert(error.message);
             }
-        });
-
-        document.getElementById("edit-game-button").addEventListener("click", () => {
-            window.location.href = `edit-game.html?id=${game.id}`;
         });
 
         document.title = `${game.title} — Playdex`;
