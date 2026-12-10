@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить игру — Playdex</title>
+    <link rel="stylesheet" href="../styles/catalog.css">
+    <link rel="stylesheet" href="../styles/reset.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__content">
+            <a href="../index.html" class="logo">Playdex</a>
+            <nav class="nav">
+                <a href="catalog.html" class="nav__link">Каталог</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Добавить игру</h1>
+
+        <form id="add-game-form">
+            <div>
+                <label for="title">Название игры</label>
+                <input type="text" id="title" required maxlength="150">
+            </div>
+
+            <div>
+                <label for="description">Описание</label>
+                <textarea id="description" required></textarea>
+            </div>
+
+            <div>
+                <label for="image">Путь к изображению</label>
+                <input type="text" id="image" placeholder="assets/img/game.png">
+            </div>
+
+            <div>
+                <label for="release-date">Дата выхода</label>
+                <input type="date" id="release-date">
+            </div>
+
+            <div>
+                <label for="category">Категория</label>
+                <select id="category" required>
+                    <option value="">Выберите категорию</option>
+                </select>
+            </div>
+
+            <button type="submit">Добавить игру</button>
+        </form>
+
+        <p id="form-message"></p>
+    </main>
+
+    <script src="../scripts/add-game.js"></script>
+</body>
+</html>
