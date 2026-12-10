@@ -111,9 +111,25 @@ app.get("/api/categories", async (req, res) => {
     }
 });
 
+function isValidDate(date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return false;
+    }
+
+    const [year, month, day] = date.split("-").map(Number);
+
+    const parsedDate = new Date(Date.UTC(year, month - 1, day));
+
+    return (
+        parsedDate.getUTCFullYear() === year &&
+        parsedDate.getUTCMonth() === month - 1 &&
+        parsedDate.getUTCDate() === day
+    );
+}
+
 app.post("/api/games", async (req, res) => {
     const { title, description, image, release_date, category_id } = req.body;
-    if (!title || !description || !category_id) {
+    if (!title || !title.trim() || !description || !description.trim() || !category_id) {
         return res.status(400).json({
             message: "Заполните все обязательные поля"
         });
@@ -131,10 +147,10 @@ app.post("/api/games", async (req, res) => {
         });
     }
 
-    if (release_date && !/^\d{4}-\d{2}-\d{2}$/.test(release_date)) {
-        return res.status(400).json({
-            message: "Некорректная дата"
-        });
+    if (release_date && !isValidDate(release_date)) {
+    return res.status(400).json({
+        message: "Укажите существующую дату"
+    });
     }
 
     try {
@@ -199,10 +215,10 @@ app.put("/api/games/:id", async (req, res) => {
         });
     }
 
-    if (release_date && !/^\d{4}-\d{2}-\d{2}$/.test(release_date)) {
-        return res.status(400).json({
-            message: "Некорректная дата"
-        });
+    if (release_date && !isValidDate(release_date)) {
+    return res.status(400).json({
+        message: "Укажите существующую дату"
+    });
     }
 
     try {
