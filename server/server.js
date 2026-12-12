@@ -1,11 +1,31 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const session = require("express-session");
 const pool = require("./connection");
 const app = express();
 const PORT = 3000;
 
-app.use(cors());
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+app.use(cors({
+    origin: "http://127.0.0.1:5500",
+    credentials: true
+}));
 app.use(express.json());
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}));
 
 app.get("/api/test-db", async (req, res) => {
     try {
@@ -302,19 +322,98 @@ app.delete("/api/games/:id", async (req, res) => {
     }
 });
 
-app.get("/api/categories", async (req, res) => {
+app.post("/api/auth/register", async (req, res) => {
+    const { full_name, username, email, password } = req.body;
+
+    if (
+        typeof full_name !== "string" ||
+        typeof username !== "string" ||
+        typeof email !== "string" ||
+        typeof password !== "string" ||
+        !full_name.trim() ||
+        !username.trim() ||
+        !email.trim() ||
+        !password
+    ) {
+        return res.status(400).json({
+            message: "Заполните все обязательные поля"
+        });
+    }
+
+    const cleanName = full_name.trim();
+    const cleanUsername = username.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (cleanName.length > 150 || cleanUsername.length > 50) {
+        return res.status(400).json({
+            message: "Слишком длинное имя или username"
+        });
+    }
+
+    if (!isValidEmail(cleanEmail)) {
+        return res.status(400).json({
+            message: "Некорректный email"
+        });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({
+            message: "Пароль должен содержать минимум 8 символов"
+        });
+    }
+
     try {
-        const result = await pool.query(
-            "SELECT * FROM categories ORDER BY id"
+        const existingUser = await pool.query(
+            `SELECT id FROM users
+             WHERE username = $1 OR email = $2`,
+            [cleanUsername, cleanEmail]
         );
 
-        res.json(result.rows);
+        if (existingUser.rows.length > 0) {
+            return res.status(409).json({
+                message: "Такой username или email уже используется"
+            });
+        }
+
+        const bcrypt = require("bcrypt");
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        const result = await pool.query(
+            `INSERT INTO users
+                (full_name, username, email, password_hash)
+             VALUES ($1, $2, $3, $4)
+             RETURNING id, full_name, username, email, role`,
+            [cleanName, cleanUsername, cleanEmail, passwordHash]
+        );
+
+        const user = result.rows[0];
+
+        await new Promise((resolve, reject) => {
+            req.session.regenerate(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
+
+        req.session.user = user;
+
+        await new Promise((resolve, reject) => {
+            req.session.save(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
+
+        res.status(201).json({
+            message: "Регистрация прошла успешно!",
+            user
+        });
 
     } catch (error) {
-        console.error("Ошибка получения категорий:", error.message);
+        console.error("Ошибка регистрации:", error.message);
 
         res.status(500).json({
-            message: "Не удалось получить категории"
+            message: "Не удалось зарегистрировать пользователя"
         });
     }
 });
