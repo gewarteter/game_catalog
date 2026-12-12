@@ -4,7 +4,7 @@ const emailError = document.getElementById('email-error');
 const password = document.getElementById('password');
 const passwordError = document.getElementById('password-error');
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   let valid = true;
@@ -32,5 +32,33 @@ form.addEventListener('submit', (event) => {
   }
 
   if (!valid) return;
+
+  try {
+      const response = await fetch("http://127.0.0.1:3000/api/auth/login", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/json"
+          },
+          credentials: "include",
+          body: JSON.stringify({
+              email: email.value.trim(),
+              password: password.value
+          })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+          alert(data.message || "Ошибка входа");
+          return;
+      }
+
+      alert("Вход выполнен успешно!");
+      window.location.href = "../index.html";
+
+  } catch (error) {
+      console.error("Ошибка входа:", error);
+      alert("Не удалось связаться с сервером");
+  }
 
 });

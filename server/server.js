@@ -418,6 +418,108 @@ app.post("/api/auth/register", async (req, res) => {
     }
 });
 
+app.post("/api/auth/login", async (req, res) => {
+    const { email, password } = req.body;
+
+    if (
+        typeof email !== "string" ||
+        typeof password !== "string" ||
+        !email.trim() ||
+        !password
+    ) {
+        return res.status(400).json({
+            message: "Введите email и пароль"
+        });
+    }
+
+    try {
+        const cleanEmail = email.trim().toLowerCase();
+        const result = await pool.query(
+            "SELECT * FROM users WHERE email = $1",
+            [cleanEmail]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(401).json({
+                message: "Неверный email или пароль"
+            });
+        }
+
+        const user = result.rows[0];
+        const bcrypt = require("bcrypt");
+        const passwordMatch = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!passwordMatch) {
+            return res.status(401).json({
+                message: "Неверный email или пароль"
+            });
+        }
+
+        await new Promise((resolve, reject) => {
+            req.session.regenerate(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
+
+        req.session.user = {
+            id: user.id,
+            full_name: user.full_name,
+            username: user.username,
+            email: user.email,
+            role: user.role
+        };
+
+        await new Promise((resolve, reject) => {
+            req.session.save(error => {
+                if (error) reject(error);
+                else resolve();
+            });
+        });
+
+        res.json({
+            message: "Вход выполнен успешно!",
+            user: req.session.user
+        });
+
+    } catch (error) {
+        console.error("Ошибка входа:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось выполнить вход"
+        });
+    }
+});
+
+app.get("/api/auth/me", (req, res) => {
+    res.json({
+        user: req.session.user || null
+    });
+});
+
+app.post("/api/auth/logout", (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).json({
+                message: "Не удалось выйти из аккаунта"
+            });
+        }
+
+        res.clearCookie("connect.sid", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false
+        });
+
+        res.json({
+            message: "Вы вышли из аккаунта"
+        });
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });

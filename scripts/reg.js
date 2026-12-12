@@ -1,21 +1,15 @@
 const form = document.querySelector('.reg-form');
-
 const name = document.getElementById('name');
 const nameError = document.getElementById('name-error');
-
 const email = document.getElementById('email');
 const emailError = document.getElementById('email-error');
-
 const username = document.getElementById('username');
 const usernameError = document.getElementById('username-error');
-
 const password = document.getElementById('password');
 const passwordError = document.getElementById('password-error');
-
 const passwordConfirm = document.getElementById('password-confirm');
 const passwordConfirmError = document.getElementById('password-confirm-error');
 
-// вспомогательные функции
 function setError(input, errorEl, message) {
   input.classList.add('is-invalid');
   input.setAttribute('aria-invalid', 'true');
@@ -28,17 +22,15 @@ function clearError(input, errorEl) {
   errorEl.textContent = '';
 }
 
-// простая проверка email
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   let valid = true;
 
-  // ФИО
   const nameValue = name.value.trim();
   if (!nameValue) {
     setError(name, nameError, 'Введите ФИО');
@@ -50,7 +42,6 @@ form.addEventListener('submit', (event) => {
     clearError(name, nameError);
   }
 
-  // Email
   const emailValue = email.value.trim();
   if (!emailValue) {
     setError(email, emailError, 'Введите email');
@@ -62,7 +53,6 @@ form.addEventListener('submit', (event) => {
     clearError(email, emailError);
   }
 
-  // Логин
   const usernameValue = username.value.trim();
   if (!usernameValue) {
     setError(username, usernameError, 'Введите логин');
@@ -77,7 +67,6 @@ form.addEventListener('submit', (event) => {
     clearError(username, usernameError);
   }
 
-  // Пароль
   const passwordValue = password.value;
   if (!passwordValue) {
     setError(password, passwordError, 'Введите пароль');
@@ -92,7 +81,6 @@ form.addEventListener('submit', (event) => {
     clearError(password, passwordError);
   }
 
-  // Повтор пароля
   const confirmValue = passwordConfirm.value;
   if (!confirmValue) {
     setError(passwordConfirm, passwordConfirmError, 'Повторите пароль');
@@ -106,6 +94,33 @@ form.addEventListener('submit', (event) => {
 
   if (!valid) return;
 
-  console.log('Форма валидна, можно отправлять');
-  // позже: fetch('/api/register', { method: 'POST', body: new FormData(form) })
+  try {
+  const response = await fetch("http://127.0.0.1:3000/api/auth/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    credentials: "include",
+    body: JSON.stringify({
+      full_name: nameValue,
+      username: usernameValue,
+      email: emailValue,
+      password: passwordValue
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    alert(data.message || "Ошибка регистрации");
+    return;
+  }
+
+  alert("Регистрация прошла успешно!");
+  window.location.href = "../index.html";
+
+  } catch (error) {
+  console.error("Ошибка регистрации:", error);
+  alert("Не удалось связаться с сервером");
+  }
 });

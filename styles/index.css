@@ -114,6 +114,10 @@ main{
   font-size: 10px;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 @media screen and (max-width: 768px){
     .container {
     padding: 20px 24px;
