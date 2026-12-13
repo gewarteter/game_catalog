@@ -9,7 +9,7 @@ async function loadGame() {
         }
 
         const response = await fetch(
-            `http://localhost:3000/api/games/${gameId}`
+            `http://127.0.0.1:3000/api/games/${gameId}`
         );
 
         if (!response.ok) {
@@ -21,6 +21,13 @@ async function loadGame() {
         }
 
         const game = await response.json();
+        const authResponse = await fetch(
+            "http://127.0.0.1:3000/api/auth/me",
+            { credentials: "include" }
+        );
+
+        const authData = await authResponse.json();
+        const isAdmin = authData.user?.role === "ADMIN";
         const releaseDate = game.release_date
             ? new Date(`${game.release_date.slice(0, 10)}T00:00:00`)
                 .toLocaleDateString("ru-RU")
@@ -41,20 +48,62 @@ async function loadGame() {
                 </div>
             </div>
 
-            <button id="edit-game-button" type="button">
-                Редактировать
-            </button>
+            ${isAdmin ? `
+                <button id="edit-game-button" type="button">
+                    Редактировать
+                </button>
 
-            <button id="delete-game-button" type="button">
-                Удалить игру
-            </button>
+                <button id="delete-game-button" type="button">
+                    Удалить игру
+                </button>
+            ` : ""}
         `;
 
-        document.getElementById("edit-game-button").addEventListener("click", () => {
-            window.location.href = `edit-game.html?id=${game.id}`;
-        });
+        const editButton = document.getElementById("edit-game-button");
 
-        document.getElementById("delete-game-button").addEventListener("click", async () => {
+        if (editButton) {
+            editButton.addEventListener("click", () => {
+                window.location.href = `edit-game.html?id=${game.id}`;
+            });
+        }
+
+        const deleteButton = document.getElementById("delete-game-button");
+
+        if (deleteButton) {
+            deleteButton.addEventListener("click", async () => {
+               const confirmed = confirm(`Вы действительно хотите удалить игру "${game.title}"?`);
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `http://127.0.0.1:3000/api/games/${game.id}`,
+                    {
+                        method: "DELETE",
+                        credentials: "include"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message);
+                }
+
+                alert(result.message);
+
+                window.location.href = "catalog.html";
+
+            } catch (error) {
+                console.error("Ошибка:", error);
+                alert(error.message);
+            }
+            });
+        }
+
+       /*  document.getElementById("delete-game-button").addEventListener("click", async () => {
             const confirmed = confirm(`Вы действительно хотите удалить игру "${game.title}"?`);
 
             if (!confirmed) {
@@ -83,7 +132,7 @@ async function loadGame() {
                 console.error("Ошибка:", error);
                 alert(error.message);
             }
-        });
+        }); */
 
         document.title = `${game.title} — Playdex`;
 

@@ -27,6 +27,32 @@ app.use(session({
     }
 }));
 
+function requireAuth(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Необходимо войти в аккаунт"
+        });
+    }
+
+    next();
+}
+
+function requireAdmin(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Необходимо войти в аккаунт"
+        });
+    }
+
+    if (req.session.user.role !== "ADMIN") {
+        return res.status(403).json({
+            message: "Доступ разрешён только администратору"
+        });
+    }
+
+    next();
+}
+
 app.get("/api/test-db", async (req, res) => {
     try {
         const result = await pool.query("SELECT COUNT(*) FROM games");
@@ -147,7 +173,7 @@ function isValidDate(date) {
     );
 }
 
-app.post("/api/games", async (req, res) => {
+app.post("/api/games", requireAdmin, async (req, res) => {
     const { title, description, image, release_date, category_id } = req.body;
     if (!title || !title.trim() || !description || !description.trim() || !category_id) {
         return res.status(400).json({
@@ -207,7 +233,7 @@ app.post("/api/games", async (req, res) => {
     }
 });
 
-app.put("/api/games/:id", async (req, res) => {
+app.put("/api/games/:id", requireAdmin, async (req, res) => {
     const { id } = req.params;
     const { title, description, image, release_date, category_id } = req.body;
 
@@ -287,7 +313,7 @@ app.put("/api/games/:id", async (req, res) => {
     }
 });
 
-app.delete("/api/games/:id", async (req, res) => {
+app.delete("/api/games/:id", requireAdmin, async (req, res) => {
     const { id } = req.params;
 
     if (!/^\d+$/.test(id) || Number(id) < 1) {
