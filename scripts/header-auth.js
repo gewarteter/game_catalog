@@ -2,6 +2,7 @@ const guestLinks = document.querySelectorAll(".auth-guest");
 const userLinks = document.querySelectorAll(".auth-user");
 const userName = document.getElementById("header-user");
 const adminElements = document.querySelectorAll(".admin-only");
+const userOnlyElements = document.querySelectorAll(".user-only");
 
 async function updateHeader() {
     try {
@@ -12,6 +13,11 @@ async function updateHeader() {
         const data = await response.json();
         const isLoggedIn = Boolean(data.user);
         const isAdmin = isLoggedIn && data.user.role === "ADMIN";
+        const isRegularUser = isLoggedIn && data.user.role === "USER";
+
+        userOnlyElements.forEach(element => {
+            element.hidden = !isRegularUser;
+        });
 
         adminElements.forEach(element => {
             element.hidden = !isAdmin;

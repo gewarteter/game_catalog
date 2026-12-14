@@ -348,6 +348,252 @@ app.delete("/api/games/:id", requireAdmin, async (req, res) => {
     }
 });
 
+app.post("/api/requests", requireAuth, async (req, res) => {
+    const { title, description, category_id } = req.body;
+
+    if (
+        typeof title !== "string" ||
+        typeof description !== "string" ||
+        !title.trim() ||
+        !description.trim()
+    ) {
+        return res.status(400).json({
+            message: "Заполните название и описание игры"
+        });
+    }
+
+    if (title.trim().length > 150) {
+        return res.status(400).json({
+            message: "Название не должно превышать 150 символов"
+        });
+    }
+
+    if (
+        category_id !== null &&
+        category_id !== undefined &&
+        category_id !== "" &&
+        (!/^\d+$/.test(String(category_id)) || Number(category_id) < 1)
+    ) {
+        return res.status(400).json({
+            message: "Некорректная категория"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `INSERT INTO game_requests
+                (user_id, title, description, category_id)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [
+                req.session.user.id,
+                title.trim(),
+                description.trim(),
+                category_id ? Number(category_id) : null
+            ]
+        );
+
+        res.status(201).json({
+            message: "Предложение игры успешно отправлено!",
+            request: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Ошибка создания предложения:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось отправить предложение"
+        });
+    }
+});
+
+app.get("/api/requests/my", requireAuth, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT
+                game_requests.id,
+                game_requests.title,
+                game_requests.description,
+                game_requests.status,
+                game_requests.created_at,
+                categories.name AS category
+             FROM game_requests
+             LEFT JOIN categories
+                ON game_requests.category_id = categories.id
+             WHERE game_requests.user_id = $1
+             ORDER BY game_requests.created_at DESC`,
+            [req.session.user.id]
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error("Ошибка получения предложений:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось получить предложения"
+        });
+    }
+});
+
+app.get("/api/requests/:id", requireAuth, async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID предложения"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `SELECT
+                game_requests.id,
+                game_requests.title,
+                game_requests.description,
+                game_requests.category_id,
+                game_requests.status,
+                categories.name AS category
+             FROM game_requests
+             LEFT JOIN categories
+                ON game_requests.category_id = categories.id
+             WHERE game_requests.id = $1
+               AND game_requests.user_id = $2`,
+            [id, req.session.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Предложение не найдено"
+            });
+        }
+
+        res.json(result.rows[0]);
+
+    } catch (error) {
+        console.error("Ошибка получения предложения:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось получить предложение"
+        });
+    }
+});
+
+app.put("/api/requests/:id", requireAuth, async (req, res) => {
+    const id = Number(req.params.id);
+    const { title, description, category_id } = req.body;
+
+    if (!Number.isInteger(id) || id < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID предложения"
+        });
+    }
+
+    if (
+        typeof title !== "string" ||
+        typeof description !== "string" ||
+        !title.trim() ||
+        !description.trim()
+    ) {
+        return res.status(400).json({
+            message: "Заполните название и описание игры"
+        });
+    }
+
+    if (title.trim().length > 150) {
+        return res.status(400).json({
+            message: "Название не должно превышать 150 символов"
+        });
+    }
+
+    if (
+        category_id !== null &&
+        category_id !== undefined &&
+        category_id !== "" &&
+        (!/^\d+$/.test(String(category_id)) || Number(category_id) < 1)
+    ) {
+        return res.status(400).json({
+            message: "Некорректная категория"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `UPDATE game_requests
+             SET title = $1,
+                 description = $2,
+                 category_id = $3
+             WHERE id = $4
+               AND user_id = $5
+               AND status = 'NEW'
+             RETURNING *`,
+            [
+                title.trim(),
+                description.trim(),
+                category_id ? Number(category_id) : null,
+                id,
+                req.session.user.id
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Предложение не найдено или его уже нельзя редактировать"
+            });
+        }
+
+        res.json({
+            message: "Предложение успешно обновлено!",
+            request: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Ошибка редактирования предложения:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось обновить предложение"
+        });
+    }
+});
+
+app.delete("/api/requests/:id", requireAuth, async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID предложения"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `DELETE FROM game_requests
+             WHERE id = $1
+               AND user_id = $2
+               AND status = 'NEW'
+             RETURNING id`,
+            [id, req.session.user.id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Предложение не найдено или его уже нельзя удалить"
+            });
+        }
+
+        res.json({
+            message: "Предложение успешно удалено!"
+        });
+
+    } catch (error) {
+        console.error("Ошибка удаления предложения:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось удалить предложение"
+        });
+    }
+});
+
 app.post("/api/auth/register", async (req, res) => {
     const { full_name, username, email, password } = req.body;
 

@@ -151,6 +151,11 @@ main{
     display: none !important;
 }
 
+.nav__link-request,
+.nav__link-my-requests {
+  display: none;
+}
+
 @media screen and (max-width: 1100px) {
     .container {
         padding-left: 60px;
@@ -240,7 +245,7 @@ main{
     }
 
     .nav {
-        gap: 8px;
+        gap: 2px;
     }
 
     .nav__link {
@@ -248,7 +253,7 @@ main{
     }
 
     .nav__link-auth,
-    .nav__link-catalog {
+    .nav__link-catalog, .nav__link-request, .nav__link-my-requests {
         display: inline-flex;
         align-items: center;
         justify-content: center;

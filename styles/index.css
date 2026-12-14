@@ -114,12 +114,17 @@ main{
   font-size: 10px;
 }
 
+.nav__link-request,
+.nav__link-my-requests {
+  display: none;
+}
+
 [hidden] {
     display: none !important;
 }
 
 @media screen and (max-width: 768px){
-    .container {
+  .container {
     padding: 20px 24px;
   }
 
@@ -185,7 +190,7 @@ main{
 }
 
 @media screen and (max-width: 571px){
-    .header__content {
+  .header__content {
     justify-content: space-between;
     align-items: center;
     flex-direction: row;
@@ -196,14 +201,14 @@ main{
   }
 
   .nav {
-    gap: 8px;
+    gap: 2px;
   }
 
   .nav__link {
     display: none;
   }
 
-  .nav__link-auth,.nav__link-catalog {
+  .nav__link-auth,.nav__link-catalog, .nav__link-request, .nav__link-my-requests {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -212,6 +217,7 @@ main{
     padding: 6px; 
     color: inherit;
   }
+
 }
 
 @media screen and (max-width: 431px){
