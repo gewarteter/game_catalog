@@ -118,6 +118,11 @@ main > h1 {
     font-size: 28px;
 }
 
+main > h2 {
+    margin: 20px auto 24px;
+    font-size: 28px;
+}
+
 form {
     max-width: 650px;
     margin: 0 auto;
@@ -275,6 +280,43 @@ form button {
     display: none !important;
 }
 
+#admin-requests-list .request-status {
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 2px solid #221845;
+    border-radius: 6px;
+    background-color: #eaeaea;
+    color: #221845;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#admin-requests-list .request-status:focus {
+    border-color: #721EC2;
+    outline: 2px solid #721EC2;
+}
+
+#admin-requests-list .save-status-btn {
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    color: #eaeaea;
+    background-color: #221845;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#admin-requests-list .save-status-btn:hover {
+    background-color: #721EC2;
+}
+
+
 @media screen and (max-width: 1100px) {
     .container {
         padding-left: 60px;
@@ -366,6 +408,26 @@ form button {
         height: 48px;  
         padding: 6px; 
         color: inherit;
+    }
+
+    #admin-requests-list .request-card {
+        padding: 16px;
+    }
+
+    #admin-requests-list .request-card h3 {
+        font-size: 19px;
+    }
+
+    #admin-requests-list .request-card p {
+        font-size: 14px;
+    }
+
+    #admin-requests-list .request-status {
+        max-width: 100%;
+    }
+
+    #admin-requests-list .save-status-btn {
+        width: 100%;
     }
 }
 

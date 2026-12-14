@@ -436,6 +436,90 @@ app.get("/api/requests/my", requireAuth, async (req, res) => {
     }
 });
 
+app.get("/api/admin/requests", requireAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT
+                game_requests.id,
+                game_requests.title,
+                game_requests.description,
+                game_requests.status,
+                game_requests.created_at,
+                categories.name AS category,
+                users.full_name AS author_name,
+                users.username AS author_username,
+                users.email AS author_email
+            FROM game_requests
+            JOIN users
+                ON game_requests.user_id = users.id
+            LEFT JOIN categories
+                ON game_requests.category_id = categories.id
+            ORDER BY game_requests.created_at DESC
+        `);
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error("Ошибка получения всех предложений:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось получить предложения"
+        });
+    }
+});
+
+app.patch("/api/admin/requests/:id/status", requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    const { status } = req.body;
+
+    const allowedStatuses = [
+        "NEW",
+        "IN_PROGRESS",
+        "APPROVED",
+        "REJECTED"
+    ];
+
+    if (!Number.isInteger(id) || id < 1) {
+        return res.status(400).json({
+            message: "Некорректный ID предложения"
+        });
+    }
+
+    if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({
+            message: "Некорректный статус"
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `UPDATE game_requests
+             SET status = $1
+             WHERE id = $2
+             RETURNING *`,
+            [status, id]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "Предложение не найдено"
+            });
+        }
+
+        res.json({
+            message: "Статус предложения успешно изменён!",
+            request: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Ошибка изменения статуса:", error.message);
+
+        res.status(500).json({
+            message: "Не удалось изменить статус предложения"
+        });
+    }
+});
+
 app.get("/api/requests/:id", requireAuth, async (req, res) => {
     const id = Number(req.params.id);
 
